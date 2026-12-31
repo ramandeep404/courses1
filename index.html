@@ -1,153 +1,134 @@
-<html>
-
-<head><meta charset="utf-8">
-
-	<title></title>
-
-    <style type="text/css">
-
-<!--
-
-.style1 {color: #0033CC}
-
--->
-
-    </style>
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="cppcourses.com developed by Raman Deep Singh">
+  <title>Raman Deep Singh Developer of cppcourses.com</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a2e;
+      --text: #edf2ff;
+      --muted: #aab6cf;
+      --accent: #7c9cff;
+      --accent2: #55d6be;
+      --line: rgba(255,255,255,.11);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px);
+      background: rgba(11,16,32,.82); border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: .3px; font-size: 1.08rem; }
+    .brand span { color: var(--accent2); }
+    .nav-links { display: flex; gap: 24px; color: var(--muted); font-size: .94rem; }
+    .nav-links a:hover { color: var(--text); }
+    .hero { padding: 104px 0 88px; display: grid; grid-template-columns: 1.4fr .8fr; gap: 56px; align-items: center; }
+    .eyebrow { color: var(--accent2); text-transform: uppercase; letter-spacing: 2px; font-size: .78rem; font-weight: 800; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.4rem); line-height: 1.04; letter-spacing: -3px; margin: 16px 0 22px; }
+    h1 span { color: var(--accent); }
+    .intro { color: var(--muted); max-width: 650px; font-size: 1.12rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .button { padding: 12px 19px; border-radius: 10px; font-weight: 700; border: 1px solid var(--line); }
+    .primary { background: var(--accent); color: #081126; border-color: var(--accent); }
+    .secondary:hover { border-color: var(--accent2); }
+    .profile-card {
+      background: linear-gradient(145deg, #1a2744, #11182a); border: 1px solid var(--line);
+      border-radius: 26px; padding: 28px; box-shadow: 0 24px 70px rgba(0,0,0,.25);
+    }
+    .avatar {
+      width: 100%; aspect-ratio: 1 / 1; border-radius: 20px; display: grid; place-items: center;
+      background: radial-gradient(circle at 30% 25%, #a7baff, #536cbb 45%, #1b2949 80%);
+      color: white; font-size: 5rem; font-weight: 800; margin-bottom: 22px;
+    }
+    .profile-card h2 { margin: 0 0 4px; font-size: 1.35rem; }
+    .profile-card p { margin: 0; color: var(--muted); }
+    .mini-details { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .86rem; }
+    section { padding: 74px 0; border-top: 1px solid var(--line); }
+    .section-label { color: var(--accent2); text-transform: uppercase; letter-spacing: 2px; font-size: .75rem; font-weight: 800; }
+    h2.section-title { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin: 10px 0 28px; letter-spacing: -1px; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 50px; }
+    .about-grid p { color: var(--muted); margin-top: 0; }
+    .highlight { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+    .highlight strong { display: block; font-size: 1.8rem; color: var(--accent2); }
+    .highlight span { color: var(--muted); font-size: .9rem; }
+    .skills { display: flex; flex-wrap: wrap; gap: 12px; }
+    .skill { padding: 10px 15px; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: var(--panel); border: 1px solid var(--line); padding: 24px; border-radius: 18px; }
+    .card .number { color: var(--accent2); font-size: .8rem; font-weight: 800; }
+    .card h3 { margin: 12px 0 8px; }
+    .card p { color: var(--muted); margin: 0; font-size: .95rem; }
+    .contact-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      background: linear-gradient(120deg, #182746, #142b32); border: 1px solid var(--line);
+      border-radius: 22px; padding: 34px;
+    }
+    .contact-box p { color: var(--muted); margin-bottom: 0; }
+    footer { padding: 28px 0; color: var(--muted); font-size: .88rem; }
+    footer .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .hero, .about-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 70px; gap: 36px; }
+      .profile-card { max-width: 420px; }
+      .cards { grid-template-columns: 1fr; }
+      .nav-links { gap: 12px; font-size: .82rem; }
+      .brand { font-size: .95rem; }
+      .contact-box { align-items: flex-start; flex-direction: column; }
+      h1 { letter-spacing: -2px; }
+    }
+    @media (max-width: 430px) {
+      nav { align-items: flex-start; flex-direction: column; padding: 14px 0; gap: 8px; }
+      .nav-links { width: 100%; justify-content: space-between; }
+    }
+  </style>
 </head>
-
 <body>
-
-<p>&nbsp;</p>
-
-<table width="1210" height="133" border="1" bordercolor="#000000">
-
-  <tr>
-
-    <td width="596"><p>Courses</p>
-
-      <p>1. <a href='/ccourse/cindex.html'>C Course</a></p>
-
-      <p>2. <a href='/cppcourse/cppindex.html'>C++ Course</a></p>
-
-      <p>3. <a href='/javacourse/javaindex.html'>Java Course</a></p>
-
-      <p>4. <a href='/phpcourse/phpindex.html'>PHP Course</a></p>
-
-      <p>5. <a href='/htmlcourse/htmlindex.html'>HTML Course</a></p>
-
-      <p>6. <a href='/pythoncourse/pyindex.html'>Python Course</a></p>
-      <p>7. <a href='/csharpcourse/csharpindex.html'>C#.NET Course</a></p>
-      <p>8. <a href='/androidcourse/androidcourse.html'>Android Java Course</a></p>
-
-      <p>9. <a href='/vbnetcourse/vbnetindex.html'>VB.NET Course</a></p>
-
-      <p>10. <a href="/rubycourse/rubyindex.html">Ruby Course</a></p>
-      <p>11. <a href="/javascript/javascriptindex.html">Javascript Course</a></p>
-      <p>(Number System Conversion Software in Java Swing <a href='conversions.zip'>Download Here</a>)</p>
-      <p>VB.NET Course as <a href='/vbnethandbook/vbnethandbook.odt'>ODT File</a> or <a href='/vbnethandbook/vbnethandbook.pdf'>PDF File</a></p>
-    <p>Softwares to run these courses on</p>
-    <p>HTML - Notepad++</p>
-    <p>C++/C - Borland Turbo C++ 3.0</p>
-    <p>Java - Apache Netbeans</p>
-    <p>PHP - Apache Netbeans</p>
-    <p>Python - Pycharm Edu or Python IDLE</p>
-    <p>VB.Net and C#.Net - Visual Studio 2022 Community Edition</p>
-    <p>Ruby - RubyMine</p>
-    <p>Javascript - Notepad or Visual Studio Code<br>
+  <header>
+    <div class="container">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="#home">RAMAN DEEP<span> SINGH</span></a>
       
-    </p>
-    <p>&nbsp;</p></td>
+      </nav>
+    </div>
+  </header>
 
-<td width="598" valign="top"><p>Download Courses as Zip File</p>
-  <p><a href="cppcourse.zip">Download C++ Course</a><br />
-    
-    <a href="javacourse.zip">Download Java Course</a><br />
-    
-    <a href="ccourse.zip">Download C Course</a><br />
-    
-    <a href="phpcourse.zip">Download PHP Course</a><br />
-    
-    <a href="htmlcourse.zip">Download HTML Course</a><br />
-    
-    <a href="pythoncourse.zip">Download Python Course</a><br />
-      <a href="csharpcourse.zip">Download C#.NET Course</a><br />
-    
-      <a href="androidcourse.zip">Download Android Java Course</a>
-        <br>
-        <a href="vbnetcourse.zip">Download Visual Basic .NET Course</a>
-        <br>
-      <a href="mysqlcourse.zip">Download MySQL Course</a>
-  <br>
-   <a href="javascript.zip">Download Javascript Course</a></p></td>
+  <main>
+    <div class="container">
+      <section class="hero" id="home" style="border:0">
+        <div>
+          <div class="eyebrow">Hello, welcome to CPPCOURSES.COM</div>
+          <h1>I'm <span>Raman Deep Singh.</span><br> I developed cppcourses.com to teach programming languages and latest software technologies.</h1>
+       
+        </div>
+        <aside class="profile-card">
+          <div class="avatar" aria-label="Profile photo placeholder"><img src="raman_deep_singh.png"></div>
+          <h2>Raman Deep Singh</h2>
+          <p>Software Engineer</p>
+          <div class="mini-details">
+            <span>📍 New Delhi</span>
+            <span>✉️ raman40404@gmail.com</span>
+          </div>
+        </aside>
+      </section>
 
-  </tr>
+      
+    </div>
+  </main>
 
-  <tr>
-
-    <td width="0" valign="top">Handbooks
-      <p><a href="handbooks.html">All Handbooks as PDF Files</a></p>
-      <p><a href="All_PDF_Courses.zip">All Handbooks as PDF in Single Zip File</a></p>
-
-    <p><a href="sessionsjava.pdf">Session Handling in Java</a></p>
-    <p><a href="nodejshandbook.pdf">Basics of Nodejs Programming Language</a></p>
-    <p><a href="bruteforce_dos_attack.pdf">Brute Force and Denial of Service (DoS) Attack</a></p>
-    <p><a href="nodeexpresshandbook.pdf">Nodejs Express Handbook</a></p>
-    <p><a href="nodejsmysql.pdf">Nodejs MySQL Handbook</a></p>
-    <p><a href="ormhandbook.pdf">Object Relational Mapper or ORM Handbook</a></p>
-    <p>Complete Guide to MSDOS Commands - <a href='commands.html'>MS-DOS Commands</a> </p>
-    <p>Complete Guide to Linux Commands - <a href='linuxcommands.html'>Linux  Commands</a></p>
-    <p> <a href='/mysqlhandbookhtml/mysqlbook.html'>My Sql Handbook</a>
-
-    <p>Visual Basic 6 Handbook As <a href="/vb6handbook/vb6handbook.odt">ODT File </a> or As <a href="/vb6handbook/vb6handbook.pdf">PDF File</a>
-
-    <p>Java Swing (Eclipse Window Builder) Handbook As <a href="/javaswingcourse/javaswing1.odt">ODT File </a> or As <a href="/javaswingcourse/javaswing.pdf">PDF File</a>
-
-    <p> <a href='/javabookhtml/javahandbook.html'>Java Handbook</a>
-
-    <p><a href='/chandbookhtml/chandbook.html'>C Handbook</a>
-
-    <p><a href='/excelhandbook.html'>Excel Handbook</a>
-
-    <p>Tutorial contains Servlet to add a student record to MySQL database, delete a record from database and update a record in database based on rollno.<br>
-
-    <a href='/javacourse/servletnetbeans.pdf'>Download Servlet Course as PDF File</a> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href='/javacourse/servletnetbeans.odt'>Download Servlet Course as ODT File </a></p>
-
-    <p>&nbsp;</p></td>
-
-    <td valign="top"><p>Database Java Projects in Net Beans</p>
-    <p><a href="contacts123.zip">Contacts Management System in Java and MySQL Netbeans</a></p>
-    <p><a href="ContactsMSAccess.zip">Contacts C# Microsoft Access Project</a></p>
-    <p><a href="ContactsMySQL.zip">Contacts C# MySQL Project</a></p>
-    <p><a href="ContactsSqlServer.zip">Contacts C# SQL Server Project</a></p>
-    <p><a href="ContactsOracleWinForm.zip">Contacts C# Oracle Project</a></p>
-    <p><a href="oracledbconnect.zip">Contacts Maven Java Oracle Project</a></p>
-    <p><a href="Cryptography_Demo.zip">Cryptography Java Netbeans Project</a></p>
-    <p>Video Tutorials</p>
-    <p><a href="servlets.mp4">Video Tutorial to save data to mysql database using html form using apache tomcat application server and jdbc mysql connector jar file</a></p>
-    <p><a href="word_starter.mp4">Microsoft Word 2019 Tutorial</a></p>
-    <p><a href="excel_starter.mp4">Microsoft Excel 2019 Tutorial</a></p>
-    <p><a href="powerpoint_starter.mp4">Microsoft Powerpoint 2019 Tutorial</a></p>
-    <p><a href="msaccess.mp4">Microsoft Access 2019 Tutorial</a></p>
-    <p><a href="sqlserver1.mp4">Microsoft SQL Server Tutorial</a></p>
-    <p><a href="sqlite_db_browser.mp4">SQL Lite DB Browser Tutorial</a></p>
-    <p><a href="pega_tutorial.mp4">Basics of Pega Platform 8 Tutorial</a></p>
-    <p><a href="libreoffice.mp4">Libreoffice Tutorial</a></p>
-    <p><a href="wordpress_tutorial.mp4">Wordpress Tutorial</a></p>
-    <p><a href="mediawiki.mp4">MediaWiki or Wikipedia Tutorial</a></p>
-    <p><a href="opencart.mp4">Open Cart on WAMP Server Tutorial</a></p>
-    <p>&nbsp;</p></td>
-
-  </tr>
-
-</table>
-
-<table width="1210" border="1">
-  <tr>
-    <td>cppcourses.com is affilated with <a href="http://www.rdsuniversity.com">RDSUniversity</a></td>
-  </tr>
-</table>
-<p>&nbsp;</p>
+  <footer>
+   
+  </footer>
+ 
 </body>
-
 </html>
